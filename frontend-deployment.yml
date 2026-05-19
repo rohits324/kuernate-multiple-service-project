@@ -1,0 +1,29 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: frontend-deployment
+  namespace: nginx
+  labels:
+    app: frontend-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend-app
+
+  template:
+    metadata:
+      labels:
+        app: frontend-app
+
+    spec:
+      containers:
+      - name: frontend-app
+
+        image: rohitkumar4praja/product-frontend:latest
+
+        ports:
+        - containerPort: 3000
